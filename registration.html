@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI & Web Development Seminar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>BANGALORE INSTITUTE OF TECHNOLOGY</h1>
+
+    <p>Department of Computer Science and Engineering</p>
+
+    <h2>AI & Web Development Seminar</h2>
+
+    <p>Registration Form</p>
+
+    <form id="registrationForm">
+
+        <label>Full Name:</label>
+        <input type="text" id="name"
+        placeholder="Enter your name" required>
+
+        <label>Email Address:</label>
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <label>USN / College ID:</label>
+        <input type="text" id="usn"
+        placeholder="Enter your USN" required>
+
+        <label>Department:</label>
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option>CSE</option>
+            <option>ISE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+            <option>Other</option>
+        </select>
+
+        <label>Year of Study:</label>
+        <select id="year" required>
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <label>Gender:</label>
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+        </select>
+
+        <label>Area of Interest:</label>
+
+        <div class="interest">
+            <input type="checkbox" name="interest"
+            value="Artificial Intelligence">
+            Artificial Intelligence
+            <br>
+
+            <input type="checkbox" name="interest"
+            value="Web Development">
+            Web Development
+            <br>
+
+            <input type="checkbox" name="interest"
+            value="Both">
+            Both
+        </div>
+
+        <br>
+
+        <button type="submit">Register Now</button>
+
+        <p id="message"></p>
+
+    </form>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

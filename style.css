@@ -1,0 +1,83 @@
+
+body {
+    background-color: #eaf5ed;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    width: 450px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #b5cdbb;
+}
+
+h1 {
+    color: #176b3a;
+    text-align: center;
+    font-size: 25px;
+}
+
+h2 {
+    color: #176b3a;
+    text-align: center;
+    font-size: 19px;
+}
+
+p {
+    text-align: center;
+    color: #555;
+    font-size: 14px;
+}
+
+label {
+    color: #176b3a;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 9px;
+    margin: 8px 0 15px;
+    border: 1px solid #a5c9ae;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: #f7fbf7;
+}
+
+.interest input {
+    width: auto;
+    margin-right: 5px;
+}
+
+button {
+    background-color: #176b3a;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0e4d28;
+}
+
+#message {
+    text-align: center;
+    color: green;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media (max-width: 520px) {
+    .container {
+        width: auto;
+        margin: 10px;
+    }
+}
