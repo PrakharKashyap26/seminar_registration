@@ -11,4 +11,4 @@
    - **Execute as: Me**
    - **Who has access: Anyone**
 5. Copy the deployed Web App URL.
-6. In `script.js`, replace `PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL` with the deployed Web App URL.
+6. In Railway, set it as the `SHEETS_WEBHOOK_URL` variable on the service.
