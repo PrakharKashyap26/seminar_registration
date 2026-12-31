@@ -86,4 +86,24 @@ if (file_put_contents($storageFile, $line, FILE_APPEND | LOCK_EX) === false) {
     respond(500, ['ok' => false, 'error' => 'Submission could not be saved.']);
 }
 
+// Copy to Google Sheets. The local file above stays as a fallback if this fails.
+$sheetUrl = getenv('SHEETS_WEBHOOK_URL');
+if ($sheetUrl) {
+    $curl = curl_init($sheetUrl);
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $line,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_TIMEOUT => 10,
+    ]);
+    $reply = json_decode((string) curl_exec($curl), true);
+    if (($reply['ok'] ?? false) !== true) {
+        error_log('Google Sheets write failed: HTTP ' . curl_getinfo($curl, CURLINFO_HTTP_CODE));
+    }
+} else {
+    error_log('SHEETS_WEBHOOK_URL is not set; registration saved locally only.');
+}
+
 respond(200, ['ok' => true, 'record' => $record]);
