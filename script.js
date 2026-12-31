@@ -1,65 +1,66 @@
-const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwaRig-x4ueExKtofSbOAzKEYMcxb8gOMQT6YLiBUucSvrxoItk-YlpSRdJellA0bym/exec";
+$(function() {
+    const $form = $("#registrationForm");
+    const $message = $("#message");
+    const $resultCard = $("#resultCard");
+    const $submitButton = $form.find('button[type="submit"]');
 
-document.getElementById("registrationForm")
-.addEventListener("submit", async function(event) {
+    $form.on("submit", function(event) {
+        event.preventDefault();
 
-    event.preventDefault();
-
-    const message = document.getElementById("message");
-    const submitButton = this.querySelector('button[type="submit"]');
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const usn = document.getElementById("usn").value.trim();
-    const department = document.getElementById("department").value.trim();
-    const year = document.getElementById("year").value.trim();
-    const gender = document.getElementById("gender").value.trim();
-    const interests = Array.from(
-        document.querySelectorAll('input[name="interest"]:checked')
-    ).map(checkbox => checkbox.value.trim());
-
-    if (interests.length === 0) {
-        message.style.color = "red";
-        message.textContent = "Please select at least one area of interest.";
-        return;
-    }
-
-    if (ENDPOINT_URL === "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL") {
-        message.style.color = "red";
-        message.textContent = "Please configure the Apps Script Web App endpoint URL.";
-        return;
-    }
-
-    submitButton.disabled = true;
-    message.style.color = "green";
-    message.textContent = "Submitting registration...";
-
-    try {
-        await fetch(ENDPOINT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-                "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify({
-                name,
-                email,
-                usn,
-                department,
-                year,
-                gender,
-                interests
+        const interests = $('input[name="interest[]"]:checked')
+            .map(function() {
+                return $(this).val();
             })
+            .get();
+
+        if (interests.length === 0) {
+            $message.removeClass("hidden").addClass("error")
+                .text("Please select at least one area of interest.");
+            return;
+        }
+
+        $submitButton.prop("disabled", true);
+        $message.removeClass("error").addClass("hidden").text("");
+        $resultCard.addClass("hidden").text("");
+
+        $.ajax({
+            url: "submit.php",
+            type: "POST",
+            dataType: "json",
+            data: $form.serialize()
+        })
+        .done(function(response) {
+            if (!response.ok || !response.record) {
+                $message.removeClass("hidden").addClass("error")
+                    .text("Registration failed. Please try again.");
+                return;
+            }
+
+            const record = response.record;
+            const receipt = [
+                "Registration received",
+                "Name: " + record.name,
+                "Email: " + record.email,
+                "USN: " + record.usn,
+                "Department: " + record.department,
+                "Year: " + record.year,
+                "Gender: " + record.gender,
+                "Interests: " + record.interests.join(", ")
+            ].join("\n");
+
+            $message.removeClass("error").addClass("hidden").text("");
+            $resultCard.removeClass("hidden").text(receipt);
+            $form[0].reset();
+        })
+        .fail(function(xhr) {
+            let errorMessage = "Registration failed. Please try again.";
+            if (xhr.responseJSON && xhr.responseJSON.errors) {
+                errorMessage = Object.values(xhr.responseJSON.errors).join(" ");
+            }
+            $message.removeClass("hidden").addClass("error").text(errorMessage);
+        })
+        .always(function() {
+            $submitButton.prop("disabled", false);
         });
-
-        message.style.color = "green";
-        message.textContent = "Registration successful! Thank you for registering.";
-        this.reset();
-    } catch (error) {
-        message.style.color = "red";
-        message.textContent = "Registration failed. Please try again.";
-    } finally {
-        submitButton.disabled = false;
-    }
-
+    });
 });
